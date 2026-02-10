@@ -77,8 +77,8 @@ int main(void)
 	// Send the data through SPI
 	SPI_DataSend(SPI2, (uint8_t *)st, strlen(st));
 
-	// Lets confirm SPI is not busy
-	while( SPI_GetFlagStaus(SPI2, SPI_BUSY_FLAG) );
+	// // Lets confirm SPI is not busy
+	// while( SPI_GetFlagStaus(SPI2, SPI_BUSY_FLAG) );
 
 	// Disable the SPI peripheral
 	SPI_Enable(SPI2, DISABLE);
