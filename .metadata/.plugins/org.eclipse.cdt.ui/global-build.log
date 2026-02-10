@@ -1,10 +1,22 @@
-21:34:45 **** Incremental Build of configuration Debug for project stm32f446xx_Drivers ****
+21:14:50 **** Incremental Build of configuration Debug for project stm32f446xx_Drivers ****
 make -j8 all 
 Building file: ../src/main_spi.c
+Building file: ../Drivers/src/stm32f446xx_gpio_driver.c
+Building file: ../Drivers/src/stm32f446xx_spi_driver.c
+Invoking: MCU GCC Compiler
+Invoking: MCU GCC Compiler
 Invoking: MCU GCC Compiler
 D:\Controllers\2026\STM32\Drivers\SPI\stm32f446xx_Drivers\Debug
+D:\Controllers\2026\STM32\Drivers\SPI\stm32f446xx_Drivers\Debug
 arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -DDEBUG -I"D:/Controllers/2026/STM32/Drivers/SPI/stm32f446xx_Drivers/Drivers/inc" -O0 -g3 -Wall -fmessage-length=0 -ffunction-sections -c -MMD -MP -MF"src/main_spi.d" -MT"src/main_spi.o" -o "src/main_spi.o" "../src/main_spi.c"
+D:\Controllers\2026\STM32\Drivers\SPI\stm32f446xx_Drivers\Debug
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -DDEBUG -I"D:/Controllers/2026/STM32/Drivers/SPI/stm32f446xx_Drivers/Drivers/inc" -O0 -g3 -Wall -fmessage-length=0 -ffunction-sections -c -MMD -MP -MF"Drivers/src/stm32f446xx_gpio_driver.d" -MT"Drivers/src/stm32f446xx_gpio_driver.o" -o "Drivers/src/stm32f446xx_gpio_driver.o" "../Drivers/src/stm32f446xx_gpio_driver.c"
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -DDEBUG -I"D:/Controllers/2026/STM32/Drivers/SPI/stm32f446xx_Drivers/Drivers/inc" -O0 -g3 -Wall -fmessage-length=0 -ffunction-sections -c -MMD -MP -MF"Drivers/src/stm32f446xx_spi_driver.d" -MT"Drivers/src/stm32f446xx_spi_driver.o" -o "Drivers/src/stm32f446xx_spi_driver.o" "../Drivers/src/stm32f446xx_spi_driver.c"
+Finished building: ../Drivers/src/stm32f446xx_spi_driver.c
+Finished building: ../Drivers/src/stm32f446xx_gpio_driver.c
 Finished building: ../src/main_spi.c
+ 
+ 
  
 Building target: stm32f446xx_Drivers.elf
 Invoking: MCU GCC Linker
@@ -16,8 +28,5 @@ Generating binary and Printing size information:
 arm-none-eabi-objcopy -O binary "stm32f446xx_Drivers.elf" "stm32f446xx_Drivers.bin"
 arm-none-eabi-size "stm32f446xx_Drivers.elf"
    text	   data	    bss	    dec	    hex	filename
-   3172	   1080	   1092	   5344	   14e0	stm32f446xx_Drivers.elf
+   3228	   1080	   1092	   5400	   1518	stm32f446xx_Drivers.elf
  
-21:34:52 **** Incremental Build of configuration Debug for project stm32f446xx_Drivers ****
-make -j8 all 
-make: Nothing to be done for 'all'.

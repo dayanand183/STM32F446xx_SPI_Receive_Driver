@@ -182,6 +182,15 @@ void SPI_SSIConfig(SPI_RegDef_t *pSPIx, uint8_t enordis)
 	}
 }
 
+uint8_t SPI_GetFlagStaus(SPI_RegDef_t *pSPIx, uint32_t FlagName)
+{
+	if(pSPIx->SR & FlagName)
+	{
+		return FLAG_SET;
+	}
+	return FLAG_RESET;
+}
+
 void SPI_IRQInterruptConfig(uint8_t IRQNumber, uint8_t enordi)
 {
 
