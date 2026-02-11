@@ -130,11 +130,10 @@ void SPI_DataSend(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len)
 	while(len > 0)
 	{
 		// 1. wait until TXE set 1
-//		while(!(pSPIx->SR & (1 << 1)));
 		while(SPI_GetFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET);
 		if(pSPIx->CR1 & SPI_CR1_DFF)
 		{
-			pSPIx->CR1 = *((uint16_t*)pTxBuffer);
+			pSPIx->DR = *((uint16_t*)pTxBuffer);
 			len--;
 			len--;
 			(uint16_t*)pTxBuffer++;
@@ -142,7 +141,7 @@ void SPI_DataSend(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len)
 
 		else
 		{
-			pSPIx->CR1 = *pTxBuffer;
+			pSPIx->DR = *pTxBuffer;
 			len--;
 			pTxBuffer++;
 		}
@@ -153,9 +152,25 @@ void SPI_DataRecieve(SPI_RegDef_t *pSPIx, uint8_t *pRxBuffer, uint32_t len)
 {
 	while(len > 0)
 	{
+		// 1. wait until TXE set 1
+		while(SPI_GetFlagStatus(pSPIx, SPI_RXE_FLAG) == FLAG_RESET);
+		if(pSPIx->CR1 & SPI_CR1_DFF)
+		{
+			// 16 bit DFF
+			// 1. Load the data from DR to RxBuffer
+			*((uint16_t*)pRxBuffer) = pSPIx->DR;
+			len--;
+			len--;
+			(uint16_t*)pRxBuffer++;
+		}
 
+		else
+		{
+			*pRxBuffer = pSPIx->DR;
+			len--;
+			pRxBuffer++;
+		}
 	}
-
 }
 
 void SPI_Enable(SPI_RegDef_t *pSPIx, uint8_t enordis)
