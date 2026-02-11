@@ -61,7 +61,7 @@
 #define RCC_BASEADDR			(AHB1_BASEADDR + 0x3800)
 
 /*
- * Base address for the SPIx peripherals
+ * Base Address for the SPIx
  */
 
 #define SPI1_BASEADDR			(APB2_BASEADDR + 0x3000)
@@ -145,7 +145,6 @@ typedef struct
 	__vo uint32_t I2SPR;
 }SPI_RegDef_t;
 
-
 /*
  * Peripheral address type casted to GPIOx RegDef_t
  */
@@ -166,9 +165,8 @@ typedef struct
 #define RCC						((RCC_RegDef_t*)RCC_BASEADDR)
 
 /*
- * Peripheral Address casted for the SPIx
+ * Peripheral addess type casted to SPI RegDef_t
  */
-
 #define SPI1					((SPI_RegDef_t*)SPI1_BASEADDR)
 #define SPI2					((SPI_RegDef_t*)SPI2_BASEADDR)
 #define SPI3					((SPI_RegDef_t*)SPI3_BASEADDR)
@@ -204,44 +202,44 @@ typedef struct
  * Macros for reset register the GPIOx pins
  */
 
-#define GPIOA_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<0)); (RCC->AHB1RSTR) &= ~(1<<0); }while(0)
-#define GPIOB_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<1)); (RCC->AHB1RSTR) &= ~(1<<1); }while(0)
-#define GPIOC_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<2)); (RCC->AHB1RSTR) &= ~(1<<2); }while(0)
-#define GPIOD_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<3)); (RCC->AHB1RSTR) &= ~(1<<3); }while(0)
-#define GPIOE_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<4)); (RCC->AHB1RSTR) &= ~(1<<4); }while(0)
-#define GPIOF_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<5)); (RCC->AHB1RSTR) &= ~(1<<5); }while(0)
-#define GPIOG_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<6)); (RCC->AHB1RSTR) &= ~(1<<6); }while(0)
-#define GPIOH_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<7)); (RCC->AHB1RSTR) &= ~(1<<7); }while(0)
+#define GPIOA_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<0)); (RCC->AHB1RSTR &= ~(1<<0)); }while(0)
+#define GPIOB_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<1)); (RCC->AHB1RSTR &= ~(1<<1)); }while(0)
+#define GPIOC_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<2)); (RCC->AHB1RSTR &= ~(1<<2)); }while(0)
+#define GPIOD_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<3)); (RCC->AHB1RSTR &= ~(1<<3)); }while(0)
+#define GPIOE_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<4)); (RCC->AHB1RSTR &= ~(1<<4)); }while(0)
+#define GPIOF_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<5)); (RCC->AHB1RSTR &= ~(1<<5)); }while(0)
+#define GPIOG_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<6)); (RCC->AHB1RSTR &= ~(1<<6)); }while(0)
+#define GPIOH_REG_RESET()		do { (RCC->AHB1RSTR |= (1<<7)); (RCC->AHB1RSTR &= ~(1<<7)); }while(0)
 
 /*
- * Peripheral Clock enable for the SPIx
+ * Peripheral clock enable for the SPIx
  */
 
-#define SPI1_PCLK_EN()			(RCC->APB2ENR |= (1<<12))
-#define SPI2_PCLK_EN()			(RCC->APB1ENR |= (1<<14))
-#define SPI3_PCLK_EN()			(RCC->APB1ENR |= (1<<15))
-#define SPI4_PCLK_EN()			(RCC->APB2ENR |= (1<<13))
+#define SPI1_PLCK_EN()			(RCC->APB1ENR |= (1<<12))
+#define SPI2_PLCK_EN()			(RCC->APB1ENR |= (1<<14))
+#define SPI3_PLCK_EN()			(RCC->APB1ENR |= (1<<15))
+#define SPI4_PLCK_EN()			(RCC->APB1ENR |= (1<<13))
 
 /*
- * Peripheral Clock Disable for the SPIx
+ * Peripheral clock Disable for the SPIx
  */
 
-#define SPI1_PCLK_DIS()			(RCC->APB2ENR &= ~(1<<12))
-#define SPI2_PCLK_DIS()			(RCC->APB1ENR &= ~(1<<14))
-#define SPI3_PCLK_DIS()			(RCC->APB1ENR &= ~(1<<15))
-#define SPI4_PCLK_DIS()			(RCC->APB2ENR &= ~(1<<13))
+#define SPI1_PLCK_DIS()			(RCC->APB1ENR &= ~(1<<12))
+#define SPI2_PLCK_DIS()			(RCC->APB1ENR &= ~(1<<14))
+#define SPI3_PLCK_DIS()			(RCC->APB1ENR &= ~(1<<15))
+#define SPI4_PLCK_DIS()			(RCC->APB1ENR &= ~(1<<13))
 
 /*
- * Macros for Reset the SPIx pins
+ * Reset the peripherals for the SPIx
  */
 
 #define SPI1_REG_RESET()		do { (RCC->APB2RSTR |= (1<<12)); (RCC->APB2RSTR &= ~(1<<12)); }while(0)
 #define SPI2_REG_RESET()		do { (RCC->APB1RSTR |= (1<<14)); (RCC->APB1RSTR &= ~(1<<14)); }while(0)
 #define SPI3_REG_RESET()		do { (RCC->APB1RSTR |= (1<<15)); (RCC->APB1RSTR &= ~(1<<15)); }while(0)
-#define SPI4_REG_RESET()		do { (RCC->APB2RSTR |= (1<<12)); (RCC->APB2RSTR &= ~(1<<12)); }while(0)
+#define SPI4_REG_RESET()		do { (RCC->APB2RSTR |= (1<<13)); (RCC->APB2RSTR &= ~(1<<13)); }while(0)
 
 /*
- * Macros of the register used in CR1 of the SPI
+ * Macros of the CR1 register used for SPIx
  */
 
 #define SPI_CR1_CPHA			0
@@ -254,25 +252,13 @@ typedef struct
 #define SPI_CR1_SSM				9
 #define SPI_CR1_RXONLY			10
 #define SPI_CR1_DFF				11
-#define SPI_CR1_CRCNEXT			12
-#define SPI_CR1_CRCEN			13
+#define SPI_CR1_CRC_NEXT		12
+#define SPI_CR1_CRC_EN			13
 #define SPI_CR1_BIDIOE			14
 #define SPI_CR1_BIDIMODE		15
 
 /*
- * Macros of the register used in CR2 of the SPI
- */
-
-#define SPI_CR2_RXDMAEN			0
-#define SPI_CR2_TXDMAEN			1
-#define SPI_CR2_SSOE			2
-#define SPI_CR2_FRF				4
-#define SPI_CR2_ERRIE			5
-#define SPI_CR2_RXNEIE			6
-#define SPI_CR2_TXEIE			7
-
-/*
- * Macros of the register used in SR of the SPI
+ * Macros of the SR register used for SPIx
  */
 
 #define SPI_SR_RXNE				0
@@ -284,6 +270,20 @@ typedef struct
 #define SPI_SR_OVR				6
 #define SPI_SR_BSY				7
 #define SPI_SR_FRE				8
+
+/*
+ * Macros of the CR2 Register used for the SPIx
+ */
+
+#define SPI_CR2_RXDMAEN			0
+#define SPI_CR2_TXDMAEN			1
+#define SPI_CR2_SSOE			2
+#define SPI_CR2_FRF				4
+#define SPI_CR2_ERRIE			5
+#define SPI_CR2_RXNEIE			6
+#define SPI_CR2_TXEIE			7
+
+
 
 
 #include "stm32f446xx_gpio_driver.h"

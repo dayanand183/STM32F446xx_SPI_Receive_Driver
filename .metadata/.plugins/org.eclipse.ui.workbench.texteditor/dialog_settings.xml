@@ -2,25 +2,26 @@
 <section name="Workbench">
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
 		<item value="false" key="isRegEx"/>
-		<item value="pSPIx" key="selection"/>
+		<item value="SPI_BUS_CONFIGURATION" key="selection"/>
 		<item value="false" key="casesensitive"/>
 		<item value="false" key="incremental"/>
 		<item value="true" key="wrap"/>
 		<item value="false" key="wholeword"/>
 		<list key="findhistory">
+			<item value="SPI_BUS_CONFIGURATION"/>
+			<item value="SPI_DEVICE_MODE"/>
+			<item value="PLCK_EN"/>
+			<item value="EN"/>
+			<item value="DIS"/>
 			<item value="pSPIx"/>
 			<item value="SSM"/>
 			<item value="SPI_SCLKSPEED"/>
-			<item value="SPI_DEVICEMODES"/>
-			<item value="SPI_DFF"/>
-			<item value="SPI_BUSCONFIGURE"/>
-			<item value="SPI_CPHA"/>
-			<item value="GPIO_OPTYPE"/>
 		</list>
 		<list key="replacehistory">
+			<item value="PCLK_DIS"/>
+			<item value="DIS"/>
 			<item value="pSPIHandle"/>
 			<item value="REG_RESET"/>
-			<item value="PCLK_DIS"/>
 			<item value="GPIO_RegDef_t"/>
 			<item value="{"/>
 		</list>

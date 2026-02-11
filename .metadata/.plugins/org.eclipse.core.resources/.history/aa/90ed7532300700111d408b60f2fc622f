@@ -1,0 +1,45 @@
+/*
+ * stm32f446xx_spi_driver.h
+ *
+ *  Created on: 06-Feb-2026
+ *      Author: dayanand
+ */
+
+#ifndef INC_STM32F446XX_SPI_DRIVER_H_
+#define INC_STM32F446XX_SPI_DRIVER_H_
+
+#include "stm32f446xx.h"
+
+/*
+ * Config structure for the SPI
+ */
+typedef struct
+{
+	uint8_t DeviceMode;				/* Refer from @SPI_DEVICE_MODE */
+	uint8_t BusConfig;				/* Refer from @SPI_BUS_CONFIGURATION */
+	uint8_t SclkSpeed;				/* Refer from @SPI_CLOCK_SPEED */
+	uint8_t CPOL;					/* Refer from @SPI_CPOL */
+	uint8_t CPHA;					/* Refer from @SPI_CPHA */
+	uint8_t DFF;					/* Refer from @SPI_DFF */
+	uint8_t SSM;					/* Refer from @SPI_SSM */
+}SPI_Config_t;
+
+
+/*
+ * Structure create for the SPI peripheral and Config
+ */
+typedef struct
+{
+	SPI_RegDef_t *pSPIx;
+	SPI_Config_t SPIConfig;
+}SPI_Handle_t;
+
+
+void SPI_InIt(void);
+void SPI_DeInIt(void);
+
+void SPI_PclkControl(void);
+void SPI_SendData(void);
+void SPI_ReceiveData(void);
+
+#endif /* INC_STM32F446XX_SPI_DRIVER_H_ */

@@ -31,10 +31,10 @@ endif
 all: stm32f446xx_Drivers.elf
 
 # Tool invocations
-stm32f446xx_Drivers.elf: $(OBJS) $(USER_OBJS) D:\Controllers\2026\STM32\Drivers\SPI\stm32f446xx_Drivers/LinkerScript.ld
+stm32f446xx_Drivers.elf: $(OBJS) $(USER_OBJS) D:\Controllers\2026\STM32\Drivers\SPI_Receive\stm32f446xx_Drivers/LinkerScript.ld
 	@echo 'Building target: $@'
 	@echo 'Invoking: MCU GCC Linker'
-	arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -T"D:/Controllers/2026/STM32/Drivers/SPI/stm32f446xx_Drivers/LinkerScript.ld" -Wl,-Map=output.map -Wl,--gc-sections -o "stm32f446xx_Drivers.elf" @"objects.list" $(USER_OBJS) $(LIBS) -lm
+	arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -T"D:/Controllers/2026/STM32/Drivers/SPI_Receive/stm32f446xx_Drivers/LinkerScript.ld" -Wl,-Map=output.map -Wl,--gc-sections -o "stm32f446xx_Drivers.elf" @"objects.list" $(USER_OBJS) $(LIBS) -lm
 	@echo 'Finished building target: $@'
 	@echo ' '
 	$(MAKE) --no-print-directory post-build
